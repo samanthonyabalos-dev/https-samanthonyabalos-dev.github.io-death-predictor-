@@ -1,7 +1,7 @@
-# Memento — Death Predictor
+# CASE//FILE — Investigation Bureau
 
-A fictional randomized date generator for entertainment only. No medical or scientific basis, no accounts, no personal data collection.
+A fictional detective game with 12 sequential investigations, 98 evidence records, 25 deductions and 48 subjects. Inspect evidence, interview subjects, pin records, take private notes and submit supported verdicts. Hints and incorrect submissions reduce a case's score. Progress is stored locally, and the service worker supports offline play after initial load.
 
-Enter a name and birthday to generate a fictional age above the person's current age and a matching UTC date, weekday and time. Age is computed from the birthday. The supported age bounds remain internal to the UI. February 29 birthdays use February 28 in non-leap years. Inputs are processed in browser memory only; the birthday is not included in copied results.
+No backend, accounts or tracking. All cases are fictional. Client-side answer data is visible in the source, so this is not a secure assessment platform.
 
-Run locally with any static web server. To publish, enable GitHub Pages in Settings → Pages → Deploy from a branch → main → / (root). Run `node test.js` for engine tests.
+Run with a static web server or GitHub Pages. `node test.js` checks case data and the core game rules. Clear local progress from the archive if desired. The previous Memento game is preserved in Git history.
