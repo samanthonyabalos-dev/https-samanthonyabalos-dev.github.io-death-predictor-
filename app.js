@@ -1,3 +1,4 @@
+(function(){
 'use strict';
 const C=window.CASES,B=window.Bureau,$=id=>document.getElementById(id),KEY='casefile-progress-v1';
 const screen=$('screen');let progress={},active=null,tab='brief',filter='all',storageOK=true,drafts={},feedback={};
@@ -10,8 +11,8 @@ function num(i){return String(i+1).padStart(2,'0');}
 function diff(n){return '<span class="difficulty" role="img" aria-label="Difficulty '+n+' of 5">'+Array.from({length:5},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span>';}
 function action(a,label,cls='',attrs=''){return '<button type="button" class="'+cls+'" data-action="'+a+'" '+attrs+'>'+label+'</button>';}
 function footerStatus(){document.querySelector('.footer span:last-child').textContent=storageOK?'PROGRESS SAVED ON THIS DEVICE':'DEVICE STORAGE UNAVAILABLE';}
-function top(){ $('rank').textContent=B.rank(progress);footerStatus();}
-function gotoTop(){window.scrollTo({top:0,behavior:'instant'});}
+function updateHeader(){ $('rank').textContent=B.rank(progress);footerStatus();}
+function gotoTop(){window.scrollTo({top:0,behavior:'auto'});}
 function archive(){active=null;tab='brief';filter='all';feedback={};drafts={};render();gotoTop();}
 function enter(i){if(!C[i]||!B.unlocked(progress,i))return;active=i;tab=pFor(i).solved?'verdict':'brief';filter='all';feedback={};drafts={};save();render();gotoTop();}
 function navigate(t){tab=t;feedback={};render();if(window.innerWidth<851){const el=document.querySelector('.maincol');if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start'});}}
@@ -32,7 +33,7 @@ function verdict(c,p){if(p.solved)return '<div class="solved-hero"><p class="eye
 if(!B.ready(c,p))return '<p class="eyebrow">Final report / pending</p><h2>Submit your verdict</h2><div class="callout">The case is not ready for a verdict. Review every subject and verify each deduction first.</div><div class="overview-grid"><div class="overview-item"><strong>'+p.interviews.length+'/'+c.people.length+'</strong><span>Statements reviewed</span></div><div class="overview-item"><strong>'+p.deduced.length+'/'+c.d.length+'</strong><span>Deductions verified</span></div></div><div class="actions">'+action('tab','Review interviews','','data-tab="interviews"')+action('tab','Complete deductions','primary','data-tab="deductions"')+'</div>';
 return '<p class="eyebrow">Final report / ready</p><h2>Submit your verdict</h2><p class="intro">Identify the responsible person or actual cause, select the explanation, and attach the strongest two corroborating evidence files.</p><article class="question">'+select('vwho','Responsible person or actual cause',c.people.map((person,i)=>[i,person[0]+' — '+person[1]]),drafts.vwho)+select('vwhy','Explanation',c.v[1].map((s,i)=>[i,s]),drafts.vwhy)+proofFields(c,p,'v')+'<div class="actions">'+action('verdict','Submit final verdict','primary')+'</div><p class="feedback" role="alert">'+esc(feedback.v)+'</p></article>';}
 function notes(c,p){return '<p class="eyebrow">Private investigator notebook</p><h2>Your notes</h2><p class="intro">Write hypotheses, timelines, contradictions or reminders. Notes are stored on this device only.</p><label class="field-label" for="notes">Case notes</label><textarea id="notes" class="notebook" maxlength="12000" placeholder="Write down what you know…">'+esc(p.notes)+'</textarea><p class="intro" id="notes-status">Notes save automatically.</p><h3>Pinned evidence ('+p.pins.length+')</h3><div class="e-grid">'+(p.pins.length?p.pins.map(i=>evidenceCard(c,p,i)).join(''):'<p class="empty">Pin evidence from the evidence board to keep it here.</p>')+'</div>';}
-function render(){top();if(active===null){renderArchive();return;}const c=C[active],p=pFor(),sections={brief,evidence,interviews,deductions,verdict,notes};let body=sections[tab](c,p);if(p.hints>0&&!p.solved){let hint=esc(c.hint);if(p.hints>=2){const d=c.d.find((_,i)=>!p.deduced.includes(i));const pair=d?d[3]:c.v[3];hint+=' <br>Focus on '+pair.map(i=>esc(evidenceLabel(c,i))).join(' and ')+'.';}body='<div class="callout">◇ Field hint: '+hint+'</div>'+body;}screen.innerHTML=layout(c,p,body);}
+function render(){updateHeader();if(active===null){renderArchive();return;}const c=C[active],p=pFor(),sections={brief,evidence,interviews,deductions,verdict,notes};let body=sections[tab](c,p);if(p.hints>0&&!p.solved){let hint=esc(c.hint);if(p.hints>=2){const d=c.d.find((_,i)=>!p.deduced.includes(i));const pair=d?d[3]:c.v[3];hint+=' <br>Focus on '+pair.map(i=>esc(evidenceLabel(c,i))).join(' and ')+'.';}body='<div class="callout">◇ Field hint: '+hint+'</div>'+body;}screen.innerHTML=layout(c,p,body);}
 function readChoice(key){const v=drafts[key];return v===undefined||v===''?null:Number(v);}
 function pairFor(key){return [readChoice(key+'a'),readChoice(key+'b')];}
 function validPair(pair){return pair.every(x=>Number.isInteger(x))&&pair[0]!==pair[1];}
@@ -44,3 +45,4 @@ $('home').addEventListener('click',archive);
 let installEvent=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('install').hidden=false;});$('install').addEventListener('click',async()=>{if(!installEvent)return;await installEvent.prompt();installEvent=null;$('install').hidden=true;});window.addEventListener('appinstalled',()=>{$('install').hidden=true;});
 if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}));}
 load();archive();
+})();

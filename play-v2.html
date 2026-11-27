@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111615"><meta name="description" content="A detective investigation game with twelve fictional cases, evidence boards and deduction challenges."><title>CASE//FILE — Detective Bureau</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><style>:root{color-scheme:dark;--bg:#111615;--panel:#19201e;--panel2:#202a26;--border:#34413a;--muted:#a3afa6;--text:#edf0e6;--accent:#c4e49c;--amber:#e2b77b;--red:#f2a49b;--shadow:0 16px 48px #0003;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#25362c66,transparent 38rem),var(--bg);color:var(--text);font:15px/1.6 var(--sans);min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button,a,select,textarea:focus-visible{outline-offset:4px}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent)}[hidden]{display:none!important}button{color:var(--text);border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:10px 14px;font-weight:650}button:not(:disabled):hover{border-color:var(--accent)}.topbar{max-width:1360px;margin:auto;padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}.brand{border:0;background:none;display:flex;align-items:center;text-align:left;gap:12px;padding:0;font:bold 20px/1.1 var(--mono);letter-spacing:-.075em;flex-shrink:0}.brandmark{font:28px/1 var(--mono);color:var(--accent);border:1px solid var(--border);border-radius:9px;width:43px;height:43px;display:grid;place-items:center}.brand small{display:block;font:9px/1.5 var(--mono);letter-spacing:.1em;color:var(--muted);margin-top:4px}.accent{color:var(--accent)}.topright{display:flex;align-items:center;gap:10px}.rank,.eyebrow,.meta,.label,.pill,.footer,.step-label{font-family:var(--mono);font-size:11px;letter-spacing:.065em}.rank{color:var(--accent);text-align:right}.quiet{font-size:12px;background:none;padding:7px 10px}.screen{max-width:1280px;margin:auto;padding:35px 30px 50px;min-height:70vh}.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;align-items:end;padding:18px 0 34px}.eyebrow{color:var(--accent);text-transform:uppercase;font-weight:650;margin:0 0 11px}.hero h1,.casehead h1{font:normal clamp(39px,6vw,72px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:0 0 16px}.hero h1 em{color:var(--accent);font-weight:normal}.hero p,.casehead p{max-width:690px;color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);background:var(--panel);border-radius:12px;overflow:hidden}.stat{padding:16px 13px;min-width:0}.stat+.stat{border-left:1px solid var(--border)}.stat strong{display:block;font:normal 29px/1.1 var(--mono);color:var(--accent);margin-bottom:8px}.stat span{color:var(--muted);font:10px/1.4 var(--mono);text-transform:uppercase}.sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 0}.sectionhead h2{font-size:21px;letter-spacing:-.025em;margin:0}.sectionhead span{color:var(--muted);font-size:12px}.archive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.casecard{display:flex;flex-direction:column;min-width:0;text-align:left;gap:12px;background:linear-gradient(160deg,#202b24,var(--panel) 80%);border:1px solid var(--border);border-radius:12px;padding:18px;min-height:190px;position:relative;overflow:hidden}.casecard:not(:disabled):hover{background:#26342b;transform:translateY(-1px)}.casecard:disabled{opacity:1;background:#161c19;color:#a9b3a8}.casecard:disabled .case-title{color:#b6c0b6}.casecard:disabled .case-bottom{color:var(--muted)}.casecard:disabled .case-num{color:#819183}.case-top,.case-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.case-num{font:13px var(--mono);color:var(--accent)}.case-title{font:normal 25px/1.12 Georgia,serif;margin:1px 0;letter-spacing:-.03em}.case-tag{font-size:12px;color:var(--muted);font-weight:500}.case-bottom{margin-top:auto;font-size:12px;color:var(--accent);font-weight:600}.difficulty{display:flex;gap:3px;align-items:center}.difficulty i{width:6px;height:13px;background:#3b493f;border-radius:2px;display:inline-block}.difficulty i.on{background:var(--accent)}.pill{padding:3px 7px;border:1px solid var(--border);border-radius:4px;font-size:9px;text-transform:uppercase;color:var(--muted);white-space:nowrap}.pill.solved{color:var(--accent);border-color:#607b4e}.pill.active{color:var(--amber);border-color:#705e3f}.panel{padding:23px;border:1px solid var(--border);background:var(--panel);border-radius:12px;min-width:0;box-shadow:var(--shadow)}.archive-foot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-top:20px;gap:12px}.casehead{padding:0 0 20px}.back{border:0;background:none;padding:0;margin:0 0 16px;color:var(--muted);font-size:13px}.casehead h1{font-size:clamp(38px,5vw,58px);margin:8px 0 12px}.casehead .meta{color:var(--muted);margin-bottom:10px}.casehead .brief{color:var(--text);max-width:850px;font-size:15px}.workspace{display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px;align-items:start}.sidebar{position:sticky;top:15px;display:flex;flex-direction:column;gap:12px;min-width:0}.progressbox{padding:15px;background:var(--panel);border:1px solid var(--border);border-radius:10px}.progressbox .label{color:var(--muted);margin-bottom:7px}.progressbar{height:5px;border-radius:4px;background:#34413a;overflow:hidden;margin:10px 0 8px}.progressbar i{height:100%;display:block;background:var(--accent);transition:width .2s}.progressbox strong{font:21px var(--mono);color:var(--accent)}.progressbox small{display:block;color:var(--muted);font-size:11px}.tabs{display:flex;flex-direction:column;gap:5px}.tab{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;background:transparent;border-color:transparent;color:var(--muted);padding:11px 12px;min-height:44px;white-space:nowrap}.tab.on{background:#25352a;border:1px solid #4e674b;color:var(--accent)}.tab span:last-child{font:10px var(--mono);color:var(--muted)}.tools{display:flex;flex-direction:column;gap:7px}.tools button{font-size:12px;text-align:left}.maincol{min-width:0}.panel h2{font:normal 30px/1.2 Georgia,serif;letter-spacing:-.025em;margin:0 0 6px}.panel h3{font-size:17px;margin:0 0 7px;line-height:1.35}.intro{color:var(--muted);font-size:13px;margin:0 0 20px}.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.overview-item{padding:15px;border:1px solid var(--border);border-radius:8px;background:#151c18}.overview-item strong{display:block;color:var(--accent);font:24px var(--mono);margin-bottom:5px}.overview-item span{font-size:13px;color:var(--muted)}.callout{border-left:2px solid var(--amber);background:#29271e;padding:13px 15px;border-radius:0 8px 8px 0;color:#ead7b3;margin:14px 0;font-size:13px}.callout.good{border-color:var(--accent);background:#25342a;color:#d9e9cd}.callout.bad{border-color:var(--red);background:#362623;color:#f4c9c2}.primary{background:var(--accent);color:#1b271a;border-color:var(--accent);padding:12px 17px;font-weight:750}.primary:not(:disabled):hover{background:#d6f5b1}.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:17px}.filter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 17px}.filter button{font-size:12px;padding:7px 10px;background:transparent}.filter button.on{color:var(--accent);border-color:#617e58;background:#27382a}.e-grid,.p-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.e-card,.person,.question{border:1px solid var(--border);background:#151c18;border-radius:10px;padding:16px;min-width:0}.e-card.open{border-color:#4c6348}.e-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.e-id{color:var(--accent);font:11px var(--mono);letter-spacing:.06em}.e-card p,.person p,.question p{font-size:14px;margin:8px 0;color:#d1d9ce;overflow-wrap:anywhere}.e-card .meta,.person .meta{color:var(--muted);font-size:10px;overflow-wrap:anywhere}.e-card .actions,.person .actions{margin-top:12px}.e-card button,.person button{font-size:12px;padding:8px 10px}.e-card .lockedtext{color:var(--muted);font-style:italic}.pin{color:var(--muted);background:none}.pin.on{color:var(--accent);border-color:#617e58}.person-icon{height:39px;width:39px;display:grid;place-items:center;border:1px solid #4b5b50;background:#28362e;color:var(--accent);font:13px var(--mono);border-radius:8px;flex-shrink:0}.person-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.person h3{margin:0}.person blockquote{margin:12px 0 0;padding:0 0 0 12px;border-left:2px solid #4f6550;font-size:14px;color:#d1d9ce}.question{margin:0 0 12px}.question.done{border-color:#617e58}.question h3{font-size:16px;margin:8px 0 13px}.qtop{display:flex;align-items:center;justify-content:space-between;gap:8px}.qtop .label{color:var(--accent)}.field-label{display:block;font-size:12px;color:var(--muted);margin:14px 0 6px;font-weight:650}.select{width:100%;min-width:0;border:1px solid #455449;border-radius:8px;color:var(--text);background:#202a24;padding:11px 12px;font-size:14px;min-height:46px}.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.feedback{font-size:13px;color:var(--red);min-height:0;margin:10px 0 0}.feedback:empty{display:none}.question .explanation{color:var(--accent);margin-bottom:0}.empty{color:var(--muted);padding:22px;border:1px dashed var(--border);border-radius:10px;font-size:13px}.notebook{width:100%;min-height:220px;resize:vertical;padding:13px;background:#141b17;color:var(--text);border:1px solid #455449;border-radius:8px;line-height:1.6}.solved-hero{border:1px solid #617e58;background:linear-gradient(135deg,#2d422e,#19201e 70%);border-radius:12px;padding:22px;margin:0 0 18px}.solved-hero .score{font:normal 50px/1 var(--mono);color:var(--accent);margin:16px 0}.solved-hero h2{color:var(--accent)}.footer{max-width:1360px;margin:auto;padding:16px 30px 24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;color:#91a095;font-size:9px}.sr-only{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;white-space:nowrap}.noscript{padding:20px;color:var(--red)}@media(max-width:850px){.hero{grid-template-columns:1fr}.stats{max-width:520px}.archive{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr;gap:12px}.sidebar{position:static}.tabs{display:flex;flex-direction:row;overflow-x:auto;padding-bottom:3px}.tab{flex-shrink:0;border:1px solid var(--border);gap:8px}.tools{flex-direction:row;flex-wrap:wrap}.progressbox{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}.progressbox .label{margin:0}.progressbox .progressbar{grid-column:1/-1;margin:3px 0}.progressbox small{grid-column:1/-1}}@media(max-width:520px){.topbar{padding:14px 16px}.screen{padding:22px 15px 35px}.brand{font-size:18px;gap:8px}.brandmark{width:35px;height:35px;font-size:23px}.brand small{font-size:8px}.rank{font-size:9px}.topright{gap:5px}.topright #install{font-size:10px;padding:6px}.hero{padding:9px 0 22px;gap:18px}.hero h1{font-size:47px}.archive{gap:8px}.casecard{padding:12px;gap:8px;min-height:170px}.case-title{font-size:21px}.case-tag{font-size:11px}.case-bottom{font-size:11px}.difficulty i{width:5px;height:10px}.pill{font-size:8px;padding:3px 5px}.panel{padding:16px}.e-grid,.p-grid{grid-template-columns:1fr}.proof-grid{grid-template-columns:1fr}.footer{padding:14px 16px;flex-wrap:wrap}.archive-foot{align-items:flex-start}.casehead .brief{font-size:14px}.overview-item{padding:11px}.sectionhead span{font-size:11px}.e-card,.person,.question{padding:13px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}</style></head>
+<body><header class="topbar"><button id="home" class="brand" type="button" aria-label="Return to case archive"><span class="brandmark" aria-hidden="true">⌖</span><span>CASE<span class="accent">//</span>FILE<small>INVESTIGATION BUREAU</small></span></button><div class="topright"><span id="rank" class="rank">RECRUIT</span><button id="install" type="button" class="quiet" hidden>Install app</button></div></header><main id="screen" class="screen"><section class="panel" id="loading"><h2>Loading investigation bureau…</h2><p class="intro">If the archive does not appear, open the <a href="./play-v2.html" style="color:var(--accent)">fresh game page</a>.</p></section></main><footer class="footer"><span>CASE//FILE · FICTIONAL INVESTIGATIONS</span><span>PROGRESS SAVED ON THIS DEVICE</span></footer><div id="announce" role="status" aria-live="polite" class="sr-only"></div><noscript><p class="noscript">Enable JavaScript to play CASE//FILE.</p></noscript><script>(function(){window.addEventListener('error',function(e){if(!e.message)return;var el=document.getElementById('screen');if(el&&document.getElementById('loading')){document.getElementById('loading').querySelector('h2').textContent='Game could not initialize';document.getElementById('loading').querySelector('p').textContent=e.message+' — try reopening the fresh game page.';}});})();</script><script>window.CASES=[
+ {
+  "title": "The Empty Frame",
+  "tag": "Art theft",
+  "level": 1,
+  "place": "Hawthorne Gallery · 21:05",
+  "brief": "At closing, the curator discovers a celebrated miniature has vanished. The frame is still mounted, the alarm never sounded, and four people were in the gallery during the final hour. Determine who removed it and when.",
+  "people": [
+   [
+    "Mara Vale",
+    "Curator",
+    "I sealed the gallery at 20:30. I was in the office afterward."
+   ],
+   [
+    "Eli Cross",
+    "Photographer",
+    "I photographed the empty frame after the alarm was reported."
+   ],
+   [
+    "Nina Bell",
+    "Restoration assistant",
+    "I collected my tool bag at 20:15 and left. I never touched the display."
+   ],
+   [
+    "Jon Reed",
+    "Security officer",
+    "I was at the entrance checking the evening visitor list."
+   ]
+  ],
+  "e": [
+   [
+    "Closing photograph",
+    "Photo · 20:12",
+    "The painting is visibly in its frame. A restoration trolley is parked beside it."
+   ],
+   [
+    "Alarm log",
+    "System record",
+    "The display sensor was in authorized maintenance mode from 20:14 to 20:19; no other interruptions occurred."
+   ],
+   [
+    "Maintenance register",
+    "Document",
+    "Only Nina's signed maintenance credential was active during that interval. The credential was checked against her staff portrait."
+   ],
+   [
+    "Exit camera",
+    "CCTV · 20:21",
+    "Nina exits carrying a rigid flat portfolio. The other staff leave later."
+   ],
+   [
+    "Office call",
+    "Audio · 20:14–20:24",
+    "Mara is visible on a recorded video meeting in the office throughout the maintenance period."
+   ],
+   [
+    "Photo metadata",
+    "Digital record · 21:06",
+    "Eli's photograph of the empty frame was taken after the discovery, as stated."
+   ],
+   [
+    "Inventory receipt",
+    "Document · 20:09",
+    "The security officer signed for a parcel at the entrance; the entrance camera confirms his presence until 20:25."
+   ],
+   [
+    "Recovered object",
+    "Forensics",
+    "The missing miniature was found inside Nina's numbered portfolio in the staff locker. The inventory serial matches."
+   ]
+  ],
+  "d": [
+   [
+    "Which interval permits the removal?",
+    [
+     "Before 20:12",
+     "20:14–20:19",
+     "After 21:05"
+    ],
+    1,
+    [
+     0,
+     1
+    ],
+    "The painting was present at 20:12 and maintenance provided the documented window."
+   ],
+   [
+    "Whose account of their movements is contradicted?",
+    [
+     "Jon",
+     "Nina",
+     "Eli"
+    ],
+    1,
+    [
+     2,
+     3
+    ],
+    "The credential and exit camera place Nina at the display after she claimed to have left."
+   ]
+  ],
+  "v": [
+   2,
+   [
+    "An authorized maintenance visit concealed the removal.",
+    "The painting was never in the frame.",
+    "A visitor removed it after closing."
+   ],
+   0,
+   [
+    2,
+    7
+   ],
+   "Nina's verified credential places her at the display during the only open interval, and her portfolio contained the uniquely identified painting."
+  ],
+  "hint": "Start with the last confirmed sighting and the alarm's maintenance window."
+ },
+ {
+  "title": "The Silent Bell",
+  "tag": "False alarm",
+  "level": 1,
+  "place": "St. Orlan School · 09:00",
+  "brief": "An evacuation bell rings during an examination. Staff suspect a student prank, but the panel records no manual alarm. Find the actual trigger.",
+  "people": [
+   [
+    "Tessa Lim",
+    "Student",
+    "I was taking the exam and did not leave."
+   ],
+   [
+    "Owen Pike",
+    "Caretaker",
+    "I finished the scheduled system test yesterday."
+   ],
+   [
+    "Automatic schedule",
+    "Possible system cause",
+    "The controller runs approved recurring tests."
+   ],
+   [
+    "Iris Chen",
+    "Teacher",
+    "I was supervising the exam when the bell rang."
+   ]
+  ],
+  "e": [
+   [
+    "Panel history",
+    "Log · 09:00",
+    "Source: schedule TEST-04. Manual alarm input count: zero."
+   ],
+   [
+    "Exam attendance",
+    "Document",
+    "Tessa and Iris are both visible on the classroom camera from 08:45 until evacuation."
+   ],
+   [
+    "Controller clock",
+    "Diagnostics",
+    "Clock agrees with the network time server within one second."
+   ],
+   [
+    "Test calendar",
+    "Configuration",
+    "TEST-04 repeats every Friday at 09:00. Today is Friday."
+   ],
+   [
+    "Work order",
+    "Document",
+    "Owen completed yesterday's test; the repeating schedule was not disabled because it was an approved standing test."
+   ],
+   [
+    "Weather report",
+    "Record",
+    "No storm or power interruption occurred during the morning."
+   ],
+   [
+    "Panel audit",
+    "Log",
+    "No configuration changes or new user sessions occurred in the last week."
+   ],
+   [
+    "Bell inspection",
+    "Technical report",
+    "Hardware is intact and reproduced the scheduled alert in a controlled test."
+   ]
+  ],
+  "d": [
+   [
+    "What initiated the bell?",
+    [
+     "A manual switch",
+     "A power outage",
+     "The scheduled test"
+    ],
+    2,
+    [
+     0,
+     3
+    ],
+    "The source identifier matches the recurring test."
+   ],
+   [
+    "Is the event explained by a wrong clock?",
+    [
+     "No, the clock was correct",
+     "Yes, the clock was an hour fast",
+     "There is no way to tell"
+    ],
+    0,
+    [
+     2,
+     3
+    ],
+    "The calibrated clock and the calendar establish a correctly timed event."
+   ]
+  ],
+  "v": [
+   2,
+   [
+    "A student pressed a switch.",
+    "The approved recurring test executed automatically.",
+    "The bell malfunctioned."
+   ],
+   1,
+   [
+    0,
+    3
+   ],
+   "There was no prank: the controller executed its documented recurring test."
+  ],
+  "hint": "Compare the source identifier with the schedule, not just the people."
+ },
+ {
+  "title": "The Missing Ledger",
+  "tag": "Document fraud",
+  "level": 2,
+  "place": "North Quay Office · 16:40",
+  "brief": "A supplier's invoice disappears from a shared accounting folder just before an audit. Someone claims the server lost it. Trace the actual deletion.",
+  "people": [
+   [
+    "Arun Moss",
+    "Accountant",
+    "I was reconciling the supplier accounts, not deleting files."
+   ],
+   [
+    "Dina Shore",
+    "IT technician",
+    "I was repairing a printer on another floor."
+   ],
+   [
+    "Luca Hayes",
+    "Buyer",
+    "I uploaded the invoice yesterday; I was away today."
+   ],
+   [
+    "Ruth Ames",
+    "Auditor",
+    "I opened the folder and reported the missing document."
+   ]
+  ],
+  "e": [
+   [
+    "Backup snapshot",
+    "Archive · 15:00",
+    "Invoice Q-718 was present and its checksum was recorded."
+   ],
+   [
+    "File audit",
+    "Log · 15:42",
+    "Q-718 deleted in session AC-09 from workstation A12. The event is a user deletion, not a storage error."
+   ],
+   [
+    "Session register",
+    "Log",
+    "AC-09 belongs to Arun's authenticated session; his workstation is A12."
+   ],
+   [
+    "Desk camera",
+    "CCTV · 15:40–15:45",
+    "Arun alone uses A12 throughout the deletion interval."
+   ],
+   [
+    "Invoice copy",
+    "Document",
+    "Q-718 lists a duplicate supplier payment approved by Arun."
+   ],
+   [
+    "Printer ticket",
+    "Support record",
+    "Dina's repair is recorded on floor 3 from 15:30–16:00."
+   ],
+   [
+    "Access report",
+    "Log",
+    "Luca's account has no login today; Ruth's first session starts at 16:35."
+   ],
+   [
+    "Storage diagnostics",
+    "Report",
+    "All disks are healthy. No other file losses were recorded."
+   ]
+  ],
+  "d": [
+   [
+    "What happened to the invoice?",
+    [
+     "The file never existed",
+     "It was deleted by a user",
+     "The disk failed"
+    ],
+    1,
+    [
+     0,
+     1
+    ],
+    "The snapshot proves existence and the audit records a user deletion."
+   ],
+   [
+    "Who actually operated the implicated session?",
+    [
+     "Ruth",
+     "Dina",
+     "Arun"
+    ],
+    2,
+    [
+     2,
+     3
+    ],
+    "The session assignment and camera independently identify Arun."
+   ]
+  ],
+  "v": [
+   0,
+   [
+    "To conceal a duplicate payment he approved.",
+    "To repair a damaged disk.",
+    "To recover an old version."
+   ],
+   0,
+   [
+    3,
+    4
+   ],
+   "Arun operated the workstation at deletion time and the missing invoice documented his duplicate payment approval."
+  ],
+  "hint": "Account ownership alone is not proof; find who was physically at the terminal."
+ },
+ {
+  "title": "A Room Without Footsteps",
+  "tag": "Disappearance",
+  "level": 2,
+  "place": "Hotel Meridian · 07:20",
+  "brief": "A guest is reported missing from a locked hotel room. The corridor camera shows no departure under the guest's name. A worried companion alleges abduction. Establish what actually happened.",
+  "people": [
+   [
+    "Lea Hart",
+    "Travel companion",
+    "She never planned to leave without me."
+   ],
+   [
+    "Ben Rowan",
+    "Concierge",
+    "I did not see her after midnight."
+   ],
+   [
+    "Mila Stone",
+    "Missing guest",
+    "Her last message said she needed a quiet morning."
+   ],
+   [
+    "Noah Wells",
+    "Housekeeper",
+    "The room was empty when I arrived."
+   ]
+  ],
+  "e": [
+   [
+    "Room inspection",
+    "Scene report",
+    "Luggage, passport and jacket are absent. No damage or signs of a struggle."
+   ],
+   [
+    "Lift camera",
+    "CCTV · 05:42",
+    "A guest matching Mila carries her luggage into the public lift and speaks calmly to the concierge."
+   ],
+   [
+    "Concierge receipt",
+    "Record · 05:45",
+    "Taxi booking signed by Mila; destination: central station."
+   ],
+   [
+    "Station ticket",
+    "Document",
+    "Mila purchased a ticket using her own card at 06:02."
+   ],
+   [
+    "Train boarding scan",
+    "Record · 06:18",
+    "Mila's ticket was scanned; platform video independently confirms she boarded alone."
+   ],
+   [
+    "Room key log",
+    "Log",
+    "Mila's key was used to leave at 05:40. No other entry occurred until housekeeping."
+   ],
+   [
+    "Companion message",
+    "Chat · previous night",
+    "Mila wrote: 'I need space. I'll go home early tomorrow; please don't follow me.'"
+   ],
+   [
+    "Welfare check",
+    "Police note · 08:10",
+    "Mila confirmed she arrived safely and had chosen to leave. She requested privacy."
+   ]
+  ],
+  "d": [
+   [
+    "How did Mila leave the room?",
+    [
+     "Using her own key and the lift",
+     "Through an unknown passage",
+     "She was never in the hotel"
+    ],
+    0,
+    [
+     1,
+     5
+    ],
+    "The key log and lift video establish a normal voluntary exit."
+   ],
+   [
+    "Was the train journey corroborated?",
+    [
+     "Only by the companion",
+     "No",
+     "Yes, ticket and boarding records"
+    ],
+    2,
+    [
+     3,
+     4
+    ],
+    "Payment and boarding records independently corroborate the trip."
+   ]
+  ],
+  "v": [
+   2,
+   [
+    "Abduction by the concierge.",
+    "A voluntary early departure.",
+    "Housekeeping hid the guest."
+   ],
+   1,
+   [
+    6,
+    7
+   ],
+   "Mila announced her intention and independently confirmed that she left voluntarily and safely."
+  ],
+  "hint": "A missing person is not necessarily a victim of a crime. Follow the verified travel records."
+ },
+ {
+  "title": "The Clockmaker's Alibi",
+  "tag": "Museum theft",
+  "level": 3,
+  "place": "Old Observatory · 18:10",
+  "brief": "A historic pocket watch is missing. The main corridor camera shows a suspect passing at 17:49, but a witness swears the display was intact at 17:55. Reconcile the contradictory clocks.",
+  "people": [
+   [
+    "Ada Wynn",
+    "Guide",
+    "I saw the watch at 17:55 by my radio clock."
+   ],
+   [
+    "Felix Ward",
+    "Collector",
+    "The corridor camera puts me there before the theft."
+   ],
+   [
+    "Gio Beck",
+    "Technician",
+    "The corridor camera clock has been unreliable."
+   ],
+   [
+    "Hana Quill",
+    "Archivist",
+    "I was signing off inventory in the annex."
+   ]
+  ],
+  "e": [
+   [
+    "Witness note",
+    "Statement",
+    "Ada checked the watch at 17:55 on her radio-synchronized clock."
+   ],
+   [
+    "Case sensor",
+    "Log · 17:58–17:59",
+    "The display was opened; server time is accurate."
+   ],
+   [
+    "Corridor camera",
+    "CCTV · displayed 17:49",
+    "Felix enters the display alcove. He exits at displayed 17:51."
+   ],
+   [
+    "Clock comparison",
+    "Technical report",
+    "At server time 18:10 the corridor camera displayed 18:00; it is ten minutes slow throughout the recording."
+   ],
+   [
+    "Annex camera",
+    "CCTV · 17:50–18:04",
+    "Hana and Gio remain in the annex, visible together."
+   ],
+   [
+    "Exit search",
+    "Forensics",
+    "The uniquely engraved missing watch is found in Felix's coat lining."
+   ],
+   [
+    "Visitor ticket",
+    "Record",
+    "Felix entered the building at 17:30, independently confirmed."
+   ],
+   [
+    "Guide radio",
+    "Log · 17:57–18:01",
+    "Ada responds to a call from the east stairwell; video places her there."
+   ]
+  ],
+  "d": [
+   [
+    "What is the true time Felix entered the alcove?",
+    [
+     "17:39",
+     "17:49",
+     "17:59"
+    ],
+    2,
+    [
+     2,
+     3
+    ],
+    "The camera is ten minutes slow; add ten minutes."
+   ],
+   [
+    "Does Felix's corrected visit overlap the opening?",
+    [
+     "Yes, at 17:59",
+     "No, it ended before 17:55",
+     "Only if the server is wrong"
+    ],
+    0,
+    [
+     1,
+     3
+    ],
+    "Corrected arrival coincides with the final minute of the opening window."
+   ]
+  ],
+  "v": [
+   1,
+   [
+    "A guide invented the last sighting.",
+    "A clock offset made the collector's visit appear earlier.",
+    "The display sensor was faulty."
+   ],
+   1,
+   [
+    3,
+    5
+   ],
+   "Felix's apparent alibi depended on the slow camera, and the engraved watch was recovered from his coat."
+  ],
+  "hint": "Convert all timestamps to the same time standard before interpreting them."
+ },
+ {
+  "title": "The Flooded Archive",
+  "tag": "Accidental damage",
+  "level": 3,
+  "place": "Municipal Archives · 06:30",
+  "brief": "Rare documents are soaked overnight. The manager suspects someone deliberately flooded the room after a dispute. Determine whether the damage was intentional.",
+  "people": [
+   [
+    "Cora Nash",
+    "Archivist",
+    "I left after closing; the room was dry."
+   ],
+   [
+    "Evan Dale",
+    "Contractor",
+    "I was scheduled for a different building."
+   ],
+   [
+    "Water system",
+    "Possible infrastructure cause",
+    "An automatic water supply serves the building."
+   ],
+   [
+    "Jules Kerr",
+    "Custodian",
+    "I noticed water when I opened up."
+   ]
+  ],
+  "e": [
+   [
+    "Moisture sensor",
+    "Log · 02:13",
+    "First wetness recorded directly under the ceiling pipe, before floor sensors triggered."
+   ],
+   [
+    "Water meter",
+    "Log",
+    "Continuous abnormal flow began at 02:12; no manual water outlet was used."
+   ],
+   [
+    "Pipe inspection",
+    "Technical report",
+    "A failed aged connector was found above the wet area; no evidence of tampering."
+   ],
+   [
+    "Maintenance history",
+    "Document",
+    "A previous inspection noted corrosion and recommended replacement."
+   ],
+   [
+    "Door audit",
+    "Log",
+    "No room access between Cora's departure at 18:02 and Jules's entry at 06:29."
+   ],
+   [
+    "Contractor GPS",
+    "Work record",
+    "Evan's confirmed job location was a different building until 03:30."
+   ],
+   [
+    "Rain gauge",
+    "Weather",
+    "No rainfall overnight; roof inspection is dry."
+   ],
+   [
+    "Material assessment",
+    "Lab report",
+    "Fracture surface shows progressive corrosion consistent with long-term wear, not a fresh external cut."
+   ]
+  ],
+  "d": [
+   [
+    "Where did the water first appear?",
+    [
+     "From the door",
+     "Below the ceiling pipe",
+     "Through the roof"
+    ],
+    1,
+    [
+     0,
+     2
+    ],
+    "The first sensor and failed connector point to the ceiling pipe."
+   ],
+   [
+    "What supports deterioration rather than sabotage?",
+    [
+     "Previous corrosion warning and fracture assessment",
+     "The custodian's suspicion",
+     "The absence of rain alone"
+    ],
+    0,
+    [
+     3,
+     7
+    ],
+    "Maintenance history and physical analysis establish long-term deterioration."
+   ]
+  ],
+  "v": [
+   2,
+   [
+    "Deliberate flooding by a contractor.",
+    "Rain entered through the roof.",
+    "A deteriorated connector failed overnight."
+   ],
+   2,
+   [
+    2,
+    7
+   ],
+   "The failed connector and corrosion assessment support accidental infrastructure failure."
+  ],
+  "hint": "Separate the path of the water from the question of intent."
+ },
+ {
+  "title": "The Double Receipt",
+  "tag": "Financial fraud",
+  "level": 3,
+  "place": "Cedar Market · 19:15",
+  "brief": "A charity stall's cash deposit is short. Two receipts carry the same transaction number but different amounts. Identify who altered the record and why.",
+  "people": [
+   [
+    "Mina Fox",
+    "Cashier",
+    "I counted the full amount and printed the receipt."
+   ],
+   [
+    "Pavel Grey",
+    "Volunteer",
+    "I never used the accounts tablet."
+   ],
+   [
+    "Sera Vale",
+    "Treasurer",
+    "I only reviewed the total after the stall closed."
+   ],
+   [
+    "Theo Marsh",
+    "Organizer",
+    "I witnessed the original cash count."
+   ]
+  ],
+  "e": [
+   [
+    "Original receipt",
+    "Photo · 18:02",
+    "Transaction R-39 totals 18,500; Theo's photo contains the printer serial."
+   ],
+   [
+    "Final report",
+    "Document · 18:26",
+    "R-39 now totals 15,500; the transaction number is unchanged."
+   ],
+   [
+    "Edit log",
+    "System record · 18:22",
+    "A manual amount change was made from session TR-2."
+   ],
+   [
+    "Account register",
+    "Document",
+    "TR-2 belongs to Sera; the tablet requires her biometric confirmation for editing."
+   ],
+   [
+    "Tablet video",
+    "CCTV · 18:22",
+    "Sera is the only person using the accounts tablet during the edit."
+   ],
+   [
+    "Cash handover",
+    "Signed record · 18:09",
+    "Mina and Theo counted and sealed 18,500; serial seal later opened by Sera for deposit."
+   ],
+   [
+    "Bank slip",
+    "Document · 18:40",
+    "Only 15,500 was deposited. No fee was charged."
+   ],
+   [
+    "Recovery record",
+    "Police inventory",
+    "The missing 3,000 is recovered from Sera's personal cash envelope, identifiable by the recorded note serials."
+   ]
+  ],
+  "d": [
+   [
+    "What discrepancy is documented?",
+    [
+     "Duplicate transaction number, reduced amount",
+     "Two independent sales",
+     "A bank fee"
+    ],
+    0,
+    [
+     0,
+     1
+    ],
+    "The same receipt number has different values in original and final records."
+   ],
+   [
+    "Who made the edit?",
+    [
+     "Mina",
+     "Theo",
+     "Sera"
+    ],
+    2,
+    [
+     3,
+     4
+    ],
+    "Biometric session and camera independently establish Sera's action."
+   ]
+  ],
+  "v": [
+   2,
+   [
+    "A bank processing fee.",
+    "A legitimate refund.",
+    "She reduced the recorded amount to conceal missing cash."
+   ],
+   2,
+   [
+    4,
+    7
+   ],
+   "The edit and recovery tie Sera to the missing funds and altered report."
+  ],
+  "hint": "Find the original record before trusting the final report."
+ },
+ {
+  "title": "The Last Broadcast",
+  "tag": "Digital impersonation",
+  "level": 4,
+  "place": "Radio Seven · 22:00",
+  "brief": "A recorded announcement falsely claims the station is closing. The host denies authorizing it. Distinguish between a genuine announcement, technical accident, and impersonation.",
+  "people": [
+   [
+    "Dax Rowe",
+    "Host",
+    "I was on a live interview elsewhere."
+   ],
+   [
+    "Lina Frost",
+    "Producer",
+    "I was exporting the weather segment."
+   ],
+   [
+    "Milo Crane",
+    "Former editor",
+    "I no longer had access to the broadcast tools."
+   ],
+   [
+    "Nora Vale",
+    "Engineer",
+    "The automation ran the queued audio as configured."
+   ]
+  ],
+  "e": [
+   [
+    "Broadcast log",
+    "System record · 21:55",
+    "File CLOSE_FINAL.wav was queued manually at 21:43 and played normally."
+   ],
+   [
+    "Audio provenance",
+    "Analysis",
+    "The announcement contains several spliced phrases copied from older public episodes; it was not a continuous recording."
+   ],
+   [
+    "Host interview",
+    "Independent video · 21:35–22:05",
+    "Dax is continuously visible in a live interview at another station."
+   ],
+   [
+    "Upload audit",
+    "Log",
+    "CLOSE_FINAL.wav was uploaded by a temporary contractor credential at 21:41."
+   ],
+   [
+    "Credential issuance",
+    "Register",
+    "The temporary credential was issued to Milo for a one-off archive job and remained valid."
+   ],
+   [
+    "Entry camera",
+    "CCTV · 21:39–21:45",
+    "Milo operates the upload workstation alone."
+   ],
+   [
+    "Export history",
+    "Log",
+    "Lina exported WEATHER.wav only; hash differs from the false announcement."
+   ],
+   [
+    "Editor project",
+    "Recovered file",
+    "Milo's work folder contains the source snippets and final export matching the broadcast file's hash."
+   ]
+  ],
+  "d": [
+   [
+    "Was the message a genuine continuous host recording?",
+    [
+     "Yes",
+     "No, it was assembled from old clips",
+     "Unknown because it was broadcast"
+    ],
+    1,
+    [
+     1,
+     2
+    ],
+    "The splice analysis and independent interview contradict a newly recorded statement."
+   ],
+   [
+    "Which person controlled the upload?",
+    [
+     "Nora",
+     "Milo",
+     "Lina"
+    ],
+    1,
+    [
+     4,
+     5
+    ],
+    "Credential issuance and physical footage identify Milo."
+   ]
+  ],
+  "v": [
+   2,
+   [
+    "A fabricated announcement was manually queued using Milo's still-valid credential.",
+    "The host announced closure live.",
+    "The automation spontaneously generated speech."
+   ],
+   0,
+   [
+    5,
+    7
+   ],
+   "Milo is seen at the upload station and his project matches the broadcast file exactly."
+  ],
+  "hint": "A valid credential proves access, not necessarily identity. Seek independent corroboration."
+ },
+ {
+  "title": "The Unsent Letter",
+  "tag": "Forgery",
+  "level": 4,
+  "place": "Ashbourne Estate · 14:00",
+  "brief": "A disputed letter supposedly signed by a recently retired director authorizes a valuable collection transfer. Determine whether it is authentic and identify the source.",
+  "people": [
+   [
+    "Ivo Dean",
+    "Former director",
+    "I never signed the authorization."
+   ],
+   [
+    "Keira Holt",
+    "Assistant",
+    "I printed the letter at the director's instruction."
+   ],
+   [
+    "Lars Finch",
+    "Beneficiary",
+    "I received the letter by email and trusted it."
+   ],
+   [
+    "Mae Lorne",
+    "Registrar",
+    "I questioned the document after noticing the date."
+   ]
+  ],
+  "e": [
+   [
+    "Disputed letter",
+    "Document",
+    "Dated 12 October, signed with a printed image, authorizes transfer to Lars."
+   ],
+   [
+    "Retirement archive",
+    "Record",
+    "Ivo's signing authority ended on 30 September; all authorizations after that date require the registrar."
+   ],
+   [
+    "Signature analysis",
+    "Forensics",
+    "The signature image is pixel-identical to the signature in an old public brochure, including scanning artifacts."
+   ],
+   [
+    "Print audit",
+    "Log · 12 October 10:14",
+    "The disputed document was printed from Keira's workstation."
+   ],
+   [
+    "Desk camera",
+    "CCTV · 10:10–10:20",
+    "Keira is the only person operating that workstation."
+   ],
+   [
+    "Email headers",
+    "Digital record",
+    "The letter attachment originated from Keira's account, not Ivo's; its hash matches the print file."
+   ],
+   [
+    "Calendar record",
+    "Document",
+    "Ivo was on a verified overseas trip on 12 October."
+   ],
+   [
+    "Draft history",
+    "Recovered file",
+    "Keira's draft contains the imported brochure signature and an unsent note requesting a commission for arranging the transfer."
+   ]
+  ],
+  "d": [
+   [
+    "What establishes that the signature was copied?",
+    [
+     "It is printed in black",
+     "The director was retired",
+     "Pixel-identical brochure artifacts"
+    ],
+    2,
+    [
+     0,
+     2
+    ],
+    "The matching image artifacts establish copying rather than a fresh signature."
+   ],
+   [
+    "Was Ivo authorized on the letter date?",
+    [
+     "No, his authority had ended",
+     "Yes, he owned the estate",
+     "Unknown"
+    ],
+    0,
+    [
+     0,
+     1
+    ],
+    "The letter is dated after the end of signing authority."
+   ]
+  ],
+  "v": [
+   1,
+   [
+    "Keira assembled a false authorization to arrange a paid transfer.",
+    "Lars received an authentic authorization.",
+    "Mae changed the date accidentally."
+   ],
+   0,
+   [
+    5,
+    7
+   ],
+   "The sent attachment and draft history identify Keira and the proposed commission."
+  ],
+  "hint": "A familiar signature and an apparently valid date are separate questions."
+ },
+ {
+  "title": "The Midnight Shipment",
+  "tag": "Cargo diversion",
+  "level": 4,
+  "place": "Dock 14 · 00:40",
+  "brief": "A sealed crate is missing from its destination manifest. A driver says it was never loaded. A receiving clerk says the vehicle arrived empty. Reconstruct the shipment.",
+  "people": [
+   [
+    "Rafi Cole",
+    "Driver",
+    "The crate was never put on my truck."
+   ],
+   [
+    "Sana Brook",
+    "Loader",
+    "I scanned the crate and watched it enter the truck."
+   ],
+   [
+    "Tarin West",
+    "Dispatcher",
+    "I only assigned the normal route."
+   ],
+   [
+    "Uma Lake",
+    "Receiving clerk",
+    "The crate was absent when I opened the truck."
+   ]
+  ],
+  "e": [
+   [
+    "Loading scan",
+    "Record · 22:03",
+    "Crate C-81 scanned onto truck T-6. Weight increased by the expected 420 kg."
+   ],
+   [
+    "Loading camera",
+    "CCTV · 22:04",
+    "The uniquely numbered crate is visible inside T-6; Rafi watches the loading."
+   ],
+   [
+    "Route log",
+    "GPS",
+    "T-6 stops at an unapproved depot between 23:08 and 23:24."
+   ],
+   [
+    "Dispatch manifest",
+    "Document",
+    "Approved route has no depot stop. No revised dispatch order exists."
+   ],
+   [
+    "Depot camera",
+    "CCTV · 23:15",
+    "Rafi supervises C-81 being unloaded from T-6 at the depot."
+   ],
+   [
+    "Arrival inspection",
+    "Document · 00:12",
+    "Uma records C-81 missing; truck weight is 420 kg below departure weight."
+   ],
+   [
+    "Depot receipt",
+    "Document",
+    "C-81 is signed in under Rafi's name; serial and seal match the missing crate."
+   ],
+   [
+    "Recovery report",
+    "Inventory",
+    "C-81 recovered intact from the unapproved depot; no evidence of loss during transport."
+   ]
+  ],
+  "d": [
+   [
+    "Was C-81 originally loaded?",
+    [
+     "Yes, by scan and camera",
+     "No, only a manifest exists",
+     "The scan was at the destination"
+    ],
+    0,
+    [
+     0,
+     1
+    ],
+    "Independent weight and video confirm loading."
+   ],
+   [
+    "Where did the documented diversion occur?",
+    [
+     "At the receiving dock",
+     "At the unapproved depot",
+     "Before departure"
+    ],
+    1,
+    [
+     2,
+     4
+    ],
+    "The GPS stop and depot video match the location and unloading."
+   ]
+  ],
+  "v": [
+   0,
+   [
+    "A loading error caused the crate to remain behind.",
+    "The receiving clerk misplaced it.",
+    "Rafi diverted the crate to an unauthorized depot."
+   ],
+   2,
+   [
+    4,
+    6
+   ],
+   "The video and signed receipt establish Rafi's involvement in the unauthorized unloading."
+  ],
+  "hint": "Trace physical custody from loading to recovery; a manifest is not the same as a movement."
+ },
+ {
+  "title": "The Glass Garden",
+  "tag": "Environmental mystery",
+  "level": 5,
+  "place": "Glasshouse No. 3 · 08:00",
+  "brief": "An entire row of rare plants wilts overnight. Staff accuse a rival researcher of sabotage. Determine the immediate cause from sensor records, laboratory results and system settings.",
+  "people": [
+   [
+    "Vera Finch",
+    "Researcher",
+    "I was studying a competing variety, not this row."
+   ],
+   [
+    "Wes Holt",
+    "Gardener",
+    "I watered the plants as scheduled."
+   ],
+   [
+    "Climate controller",
+    "Possible system cause",
+    "The glasshouse runs automatic ventilation."
+   ],
+   [
+    "Yara Stone",
+    "Lab assistant",
+    "I collected samples after the damage."
+   ]
+  ],
+  "e": [
+   [
+    "Plant samples",
+    "Lab",
+    "No pathogens or unusual chemical residues. Tissue damage is consistent with prolonged heat exposure."
+   ],
+   [
+    "Temperature trace",
+    "Sensor",
+    "Row 3 exceeded its normal temperature for four hours overnight; adjacent rows stayed normal."
+   ],
+   [
+    "Ventilation history",
+    "Controller log",
+    "Row 3's vent remained closed throughout the heat excursion. Other rows ventilated normally."
+   ],
+   [
+    "Configuration comparison",
+    "Audit",
+    "Row 3 was set to winter mode months earlier and never switched back; the profile suppresses normal summer ventilation."
+   ],
+   [
+    "Weather station",
+    "Record",
+    "An unusually warm overnight air mass arrived at midnight."
+   ],
+   [
+    "Access log",
+    "Record",
+    "Vera was not present overnight. No staff entered between 20:00 and 07:00."
+   ],
+   [
+    "Water records",
+    "Log",
+    "Irrigation delivered the scheduled volume to all rows. Soil moisture readings are normal."
+   ],
+   [
+    "Controlled reproduction",
+    "Report",
+    "In a later supervised test, the same profile kept the vent closed under matching temperatures. Restoring the correct profile restored ventilation."
+   ]
+  ],
+  "d": [
+   [
+    "What immediate stressor damaged the plants?",
+    [
+     "Infection",
+     "Heat exposure",
+     "Lack of irrigation"
+    ],
+    1,
+    [
+     0,
+     1
+    ],
+    "The laboratory findings and sensor trace independently support overheating."
+   ],
+   [
+    "Why did the affected row fail to cool?",
+    [
+     "Water pressure fell",
+     "Someone entered overnight",
+     "The outdated climate profile kept the vent closed"
+    ],
+    2,
+    [
+     2,
+     3
+    ],
+    "The vent state and profile explain the localized exposure."
+   ]
+  ],
+  "v": [
+   2,
+   [
+    "Deliberate chemical contamination.",
+    "An outdated automatic climate setting caused prolonged overheating.",
+    "A contagious plant disease."
+   ],
+   1,
+   [
+    3,
+    7
+   ],
+   "The configuration comparison and controlled reproduction explain the failure without evidence of sabotage."
+  ],
+  "hint": "A rival's motive is not evidence of action. Establish a causal chain from configuration to damage."
+ },
+ {
+  "title": "The Phantom Verdict",
+  "tag": "Final investigation",
+  "level": 5,
+  "place": "Ravenscourt Research Institute · 23:59",
+  "brief": "A prize-winning research report is exposed as containing fabricated measurements. Three staff members had access, and the project lead's name appears on the final version. Reconstruct the data lineage and determine who substituted the false measurements.",
+  "people": [
+   [
+    "Anya Reed",
+    "Project lead",
+    "I approved the draft that used the original instrument readings."
+   ],
+   [
+    "Bastian Crow",
+    "Data analyst",
+    "I only reformatted the table; I never changed any measurements."
+   ],
+   [
+    "Celine Moss",
+    "Instrument operator",
+    "I exported the raw readings and archived them."
+   ],
+   [
+    "Dev Patel",
+    "Reviewer",
+    "I noticed the pattern and reported it after submission."
+   ]
+  ],
+  "e": [
+   [
+    "Raw instrument archive",
+    "Signed data · 18:00",
+    "Original readings are 14.2, 15.8, 13.9, 16.1. The archive checksum is independently verified."
+   ],
+   [
+    "Approved draft",
+    "Version 17 · 19:10",
+    "Anya's signed draft contains the original readings; its hash is timestamped."
+   ],
+   [
+    "Submitted report",
+    "Version 19 · 21:20",
+    "Values are 21.0, 22.0, 23.0, 24.0. All differ from the instrument archive."
+   ],
+   [
+    "Version comparison",
+    "Diff",
+    "Version 18 changed the four numeric cells. Version 19 only modified the title page."
+   ],
+   [
+    "Edit audit",
+    "Log · 20:02",
+    "Version 18 was saved by account BA-4 from workstation W-11."
+   ],
+   [
+    "Session evidence",
+    "CCTV and access",
+    "Bastian alone uses W-11 from 19:55 to 20:07; his biometric session BA-4 was active."
+   ],
+   [
+    "Notebook recovery",
+    "Local document",
+    "Bastian's notes contain the four replacement values and a comment about reaching the prize threshold."
+   ],
+   [
+    "Reviewer record",
+    "Email · 22:03",
+    "Dev first downloaded version 19 after submission and immediately reported the discrepancy."
+   ],
+   [
+    "Operator log",
+    "Instrument record",
+    "Celine's only export is the signed raw archive; no later instrument measurements exist."
+   ],
+   [
+    "Final authorization",
+    "Audit",
+    "Anya approved version 17 only. The submission system attached her name to later versions automatically."
+   ]
+  ],
+  "d": [
+   [
+    "Which version first introduced fabricated values?",
+    [
+     "Version 17",
+     "Version 19",
+     "Version 18"
+    ],
+    2,
+    [
+     2,
+     3
+    ],
+    "The comparison identifies the numeric changes in version 18."
+   ],
+   [
+    "Does Anya's name on the final report establish approval of the changes?",
+    [
+     "No, her signed approval predates the changes",
+     "Yes, a title page is conclusive",
+     "Yes, she operated the instrument"
+    ],
+    0,
+    [
+     1,
+     9
+    ],
+    "The signed draft and authorization record show approval of version 17 only."
+   ],
+   [
+    "Who physically controlled the editing session?",
+    [
+     "Celine",
+     "Bastian",
+     "Dev"
+    ],
+    1,
+    [
+     4,
+     5
+    ],
+    "The edit audit and independent session evidence identify Bastian."
+   ]
+  ],
+  "v": [
+   1,
+   [
+    "The analyst substituted values to reach the prize threshold.",
+    "The instrument produced a second set of measurements.",
+    "The lead knowingly approved the altered report."
+   ],
+   0,
+   [
+    5,
+    6
+   ],
+   "Bastian controlled the editing session, and his notes document the exact fabricated values and incentive. The version history excludes the other proposed explanations."
+  ],
+  "hint": "Treat signatures, version histories and physical session evidence as distinct links in the chain."
+ }
+];
+</script><script>(function(root){'use strict';function fresh(){return {seen:[],interviews:[],pins:[],deduced:[],hints:0,mistakes:0,notes:"",solved:false,score:0};}
+function samePair(a,b){return Array.isArray(a)&&a.length===2&&a[0]!==a[1]&&b.length===2&&a.every(x=>b.includes(x));}
+function checkDeduction(c,p,i,choice,pair){const d=c.d[i];return !!d&&choice===d[2]&&samePair(pair,d[3])&&pair.every(x=>p.seen.includes(x));}
+function ready(c,p){return c.d.every((_,i)=>p.deduced.includes(i))&&c.people.every((_,i)=>p.interviews.includes(i));}
+function checkVerdict(c,p,who,reason,pair){return ready(c,p)&&who===c.v[0]&&reason===c.v[2]&&samePair(pair,c.v[3])&&pair.every(x=>p.seen.includes(x));}
+function score(c,p){return Math.max(20,100-p.mistakes*5-p.hints*8);}
+function unlocked(progress,i){return i===0||!!progress[i]||!!progress[i-1]?.solved;}
+function rank(progress){const n=Object.values(progress).filter(p=>p.solved).length;return n===12?"CHIEF INSPECTOR":n>=9?"LEAD DETECTIVE":n>=6?"SENIOR DETECTIVE":n>=3?"DETECTIVE":n>=1?"JUNIOR INVESTIGATOR":"RECRUIT";}const api={fresh,samePair,checkDeduction,ready,checkVerdict,score,unlocked,rank};if(typeof module==='object'&&module.exports)module.exports=api;else root.Bureau=api;})(globalThis);</script><script>(function(){
+'use strict';
+const C=window.CASES,B=window.Bureau,$=id=>document.getElementById(id),KEY='casefile-progress-v1';
+const screen=$('screen');let progress={},active=null,tab='brief',filter='all',storageOK=true,drafts={},feedback={};
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);if(v&&typeof v==='object'&&!Array.isArray(v)){for(let i=0;i<C.length;i++){const p=v[i];if(!p||typeof p!=='object')continue;const q=B.fresh();for(const k of ['seen','pins','interviews','deduced']){const max=k==='interviews'?C[i].people.length:k==='deduced'?C[i].d.length:C[i].e.length;q[k]=Array.isArray(p[k])?[...new Set(p[k].filter(n=>Number.isInteger(n)&&n>=0&&n<max))]:[];}q.hints=Math.max(0,Number(p.hints)||0);q.mistakes=Math.max(0,Number(p.mistakes)||0);q.notes=typeof p.notes==='string'?p.notes.slice(0,12000):'';q.solved=p.solved===true;q.score=q.solved?Math.max(20,Math.min(100,Number(p.score)||20)):0;progress[i]=q;}}}}catch{storageOK=false;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{storageOK=false;}}
+function pFor(i=active){return progress[i]||(progress[i]=B.fresh());}
+function esc(x){return String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function announce(s){$('announce').textContent=s;}
+function num(i){return String(i+1).padStart(2,'0');}
+function diff(n){return '<span class="difficulty" role="img" aria-label="Difficulty '+n+' of 5">'+Array.from({length:5},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span>';}
+function action(a,label,cls='',attrs=''){return '<button type="button" class="'+cls+'" data-action="'+a+'" '+attrs+'>'+label+'</button>';}
+function footerStatus(){document.querySelector('.footer span:last-child').textContent=storageOK?'PROGRESS SAVED ON THIS DEVICE':'DEVICE STORAGE UNAVAILABLE';}
+function updateHeader(){ $('rank').textContent=B.rank(progress);footerStatus();}
+function gotoTop(){window.scrollTo({top:0,behavior:'auto'});}
+function archive(){active=null;tab='brief';filter='all';feedback={};drafts={};render();gotoTop();}
+function enter(i){if(!C[i]||!B.unlocked(progress,i))return;active=i;tab=pFor(i).solved?'verdict':'brief';filter='all';feedback={};drafts={};save();render();gotoTop();}
+function navigate(t){tab=t;feedback={};render();if(window.innerWidth<851){const el=document.querySelector('.maincol');if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start'});}}
+function renderArchive(){const solved=Object.values(progress).filter(p=>p.solved),total=solved.reduce((a,p)=>a+p.score,0),next=C.findIndex((_,i)=>B.unlocked(progress,i)&&!progress[i]?.solved);
+screen.innerHTML='<section class="hero"><div><p class="eyebrow">Bureau access granted / '+esc(B.rank(progress))+'</p><h1>Nothing is as<br><em>it seems.</em></h1><p>Examine evidence, question witnesses and build a defensible conclusion. Every case has a logical answer — but suspicion alone is not enough.</p><div class="actions">'+(next>=0?action('open','Resume investigation →','primary','data-i="'+next+'"'):'<span class="pill solved">All investigations complete</span>')+'</div></div><div class="stats"><div class="stat"><strong>'+solved.length+'/12</strong><span>Cases closed</span></div><div class="stat"><strong>'+total+'</strong><span>Career points</span></div><div class="stat"><strong>98</strong><span>Evidence files</span></div></div></section><div class="sectionhead"><h2>Case archive</h2><span>12 investigations · 5 difficulty tiers</span></div><section class="archive" aria-label="Case archive">'+C.map((c,i)=>{const p=progress[i],open=B.unlocked(progress,i),state=p?.solved?'Closed':open?(p&&p.seen.length?'In progress':'Available'):'Locked';return '<button type="button" class="casecard" data-action="open" data-i="'+i+'" '+(!open?'disabled':'')+'><div class="case-top"><span class="case-num">FILE '+num(i)+'</span><span class="pill '+(p?.solved?'solved':open?'active':'')+'">'+state+'</span></div><div><div class="case-title">'+esc(c.title)+'</div><div class="case-tag">'+esc(c.tag)+'</div></div><div class="case-bottom">'+diff(c.level)+'<span>'+(p?.solved?p.score+'/100 ↗':open?'Investigate →':'Close previous case')+'</span></div></button>';}).join('')+'</section><div class="archive-foot"><span>All cases, people and organizations are fictional. Solve cases to unlock the next file.</span>'+action('reset-all','Reset progress','quiet')+'</div>';
+}
+function evidenceLabel(c,i){return 'E'+num(i)+' · '+c.e[i][0];}
+function progressValue(c,p){const total=c.e.length+c.people.length+c.d.length+1;return Math.round(100*(p.seen.length+p.interviews.length+p.deduced.length+(p.solved?1:0))/total);}
+function layout(c,p,body){const pct=progressValue(c,p),tabs=[['brief','01 Brief',''],['evidence','02 Evidence',p.seen.length+'/'+c.e.length],['interviews','03 Interviews',p.interviews.length+'/'+c.people.length],['deductions','04 Deductions',p.deduced.length+'/'+c.d.length],['verdict','05 Verdict',p.solved?'✓':B.ready(c,p)?'READY':''],['notes','06 Notebook',p.pins.length?p.pins.length+' PIN':'']];return '<section class="casehead">'+action('home','← Case archive','back')+'<div class="eyebrow">FILE '+num(active)+' / '+esc(c.tag)+' '+(p.solved?' · CLOSED':' · ACTIVE INVESTIGATION')+'</div><h1>'+esc(c.title)+'</h1><div class="meta">'+esc(c.place)+'</div><p class="brief">'+esc(c.brief)+'</p></section><div class="workspace"><aside class="sidebar"><div class="progressbox"><span class="label">FILE COMPLETION</span><strong>'+pct+'%</strong><div class="progressbar" role="progressbar" aria-label="File completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div><small>'+p.mistakes+' incorrect submissions · '+p.hints+' hint'+(p.hints===1?'':'s')+' used</small></div><nav class="tabs" aria-label="Investigation sections">'+tabs.map(([t,label,count])=>action('tab','<span>'+label+'</span><span>'+count+'</span>','tab '+(tab===t?'on':''),'data-tab="'+t+'" '+(tab===t?'aria-current="page"':''))).join('')+'</nav><div class="tools">'+action('hint','◇ Request hint (−8 pts)','quiet',p.solved||p.hints>=2?'disabled':'')+(p.solved?action('replay','↻ Replay this case','quiet'):'')+'</div></aside><section class="maincol panel">'+body+'</section></div>';}
+function brief(c,p){return '<p class="eyebrow">Assignment / instructions</p><h2>Investigation briefing</h2><p class="intro">Build a case from corroborated facts. The suspect may be a person, a voluntary action, or a system failure.</p><div class="overview-grid"><div class="overview-item"><strong>'+c.e.length+'</strong><span>Evidence records to inspect</span></div><div class="overview-item"><strong>'+c.people.length+'</strong><span>People or possible causes to investigate</span></div><div class="overview-item"><strong>'+c.d.length+'</strong><span>Deduction challenges</span></div><div class="overview-item"><strong>100</strong><span>Maximum case points</span></div></div><div class="callout">Read and compare the evidence. For each deduction, choose an answer and the two most relevant evidence files that directly establish it. Interview all four subjects before submitting a verdict. Incorrect submissions cost 5 points; hints cost 8.</div><div class="actions">'+action('tab','Inspect evidence →','primary','data-tab="evidence"')+action('tab','Read interviews','','data-tab="interviews"')+'</div>';}
+function evidenceCard(c,p,i){const e=c.e[i],seen=p.seen.includes(i),pin=p.pins.includes(i);return '<article class="e-card '+(seen?'open':'')+'"><div class="e-top"><span class="e-id">E'+num(i)+'</span><span class="pill '+(seen?'solved':'')+'">'+(seen?'Inspected':'Unopened')+'</span></div><h3>'+esc(e[0])+'</h3><div class="meta">'+esc(e[1])+'</div>'+(seen?'<p>'+esc(e[2])+'</p>':'<p class="lockedtext">Open this file to inspect its contents.</p>')+'<div class="actions">'+(!seen?action('inspect','Inspect evidence','primary','data-i="'+i+'"'):action('pin',pin?'★ Pinned':'☆ Pin to notebook','pin '+(pin?'on':''),'data-i="'+i+'" aria-pressed="'+pin+'"'))+'</div></article>';}
+function evidence(c,p){const ids=c.e.map((_,i)=>i).filter(i=>filter==='all'||(filter==='unread'&&!p.seen.includes(i))||(filter==='pinned'&&p.pins.includes(i)));return '<p class="eyebrow">Evidence locker / '+p.seen.length+' of '+c.e.length+'</p><h2>Evidence board</h2><p class="intro">Inspect each file. Pin important records to your notebook; compare independent sources rather than relying on assumptions.</p><div class="filter">'+[['all','All files'],['unread','Unopened'],['pinned','Pinned']].map(([k,l])=>action('filter',l,filter===k?'on':'','data-filter="'+k+'" aria-pressed="'+(filter===k)+'"')).join('')+'</div><div class="e-grid">'+(ids.length?ids.map(i=>evidenceCard(c,p,i)).join(''):'<p class="empty">No evidence matches this filter.</p>')+'</div><div class="actions">'+action('tab','Go to interviews →','primary','data-tab="interviews"')+action('tab','Make deductions','','data-tab="deductions"')+'</div>';}
+function interviews(c,p){return '<p class="eyebrow">Interview room / '+p.interviews.length+' of '+c.people.length+'</p><h2>Subjects & statements</h2><p class="intro">Statements are claims, not proof. Some subjects are alternative causes rather than people.</p><div class="p-grid">'+c.people.map((person,i)=>{const seen=p.interviews.includes(i),initials=person[0].split(' ').slice(0,2).map(s=>s[0]).join('');return '<article class="person"><div class="person-head"><div class="person-icon">'+esc(initials)+'</div><div><h3>'+esc(person[0])+'</h3><div class="meta">'+esc(person[1])+'</div></div></div>'+(seen?'<span class="pill solved">Statement reviewed</span><blockquote>'+esc(person[2])+'</blockquote>':'<p class="lockedtext">Statement not yet reviewed.</p><div class="actions">'+action('interview','Read statement','primary','data-i="'+i+'"')+'</div>')+'</article>';}).join('')+'</div><div class="actions">'+action('tab','Make deductions →','primary','data-tab="deductions"')+'</div>';}
+function select(id,label,opts,value,empty='Choose one…'){return '<label class="field-label" for="'+id+'">'+label+'</label><select class="select" id="'+id+'" data-field="'+id+'"><option value="">'+empty+'</option>'+opts.map(([v,t])=>'<option value="'+v+'" '+(String(value??'')===String(v)?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>';}
+function proofFields(c,p,key){const opts=p.seen.slice().sort((a,b)=>a-b).map(i=>[i,evidenceLabel(c,i)]);return '<div class="proof-grid"><div>'+select(key+'a','Supporting file A',opts,drafts[key+'a'],'Select inspected evidence…')+'</div><div>'+select(key+'b','Supporting file B',opts,drafts[key+'b'],'Select inspected evidence…')+'</div></div>';}
+function deductions(c,p){return '<p class="eyebrow">Analysis desk / '+p.deduced.length+' of '+c.d.length+'</p><h2>Connect the clues</h2><p class="intro">Select the correct inference and the two inspected records that most directly support it. Evidence can be reused across challenges.</p>'+c.d.map((d,i)=>{const key='d'+i,done=p.deduced.includes(i);return '<article class="question '+(done?'done':'')+'"><div class="qtop"><span class="label">DEDUCTION '+num(i)+'</span><span class="pill '+(done?'solved':'')+'">'+(done?'Verified':'Open')+'</span></div><h3>'+esc(d[0])+'</h3>'+(done?'<p class="explanation">'+esc(d[1][d[2]])+' — '+esc(d[4])+'</p><p class="meta">'+d[3].map(x=>esc(evidenceLabel(c,x))).join(' + ')+'</p>':select(key+'q','Your inference',d[1].map((s,n)=>[n,s]),drafts[key+'q'])+proofFields(c,p,key)+'<div class="actions">'+action('deduce','Verify deduction','primary','data-i="'+i+'"')+'</div><p class="feedback" role="alert">'+esc(feedback[key])+'</p>')+'</article>';}).join('')+'<div class="actions">'+action('tab','Proceed to verdict →','primary','data-tab="verdict"')+'</div>';}
+function verdict(c,p){if(p.solved)return '<div class="solved-hero"><p class="eyebrow">Case closed / conclusion verified</p><h2>'+esc(c.title)+'</h2><div class="score">'+p.score+'<span style="font-size:19px;color:var(--muted)"> / 100</span></div><p><strong>'+esc(c.people[c.v[0]][0])+'</strong> · '+esc(c.v[1][c.v[2]])+'</p></div><h3>Investigator’s final report</h3><p>'+esc(c.v[4])+'</p><p class="meta">'+c.v[3].map(i=>esc(evidenceLabel(c,i))).join(' + ')+'</p><div class="actions">'+(active<C.length-1?action('open','Open next case →','primary','data-i="'+(active+1)+'"'):action('home','Return to completed archive','primary'))+action('home','Case archive')+'</div>';
+if(!B.ready(c,p))return '<p class="eyebrow">Final report / pending</p><h2>Submit your verdict</h2><div class="callout">The case is not ready for a verdict. Review every subject and verify each deduction first.</div><div class="overview-grid"><div class="overview-item"><strong>'+p.interviews.length+'/'+c.people.length+'</strong><span>Statements reviewed</span></div><div class="overview-item"><strong>'+p.deduced.length+'/'+c.d.length+'</strong><span>Deductions verified</span></div></div><div class="actions">'+action('tab','Review interviews','','data-tab="interviews"')+action('tab','Complete deductions','primary','data-tab="deductions"')+'</div>';
+return '<p class="eyebrow">Final report / ready</p><h2>Submit your verdict</h2><p class="intro">Identify the responsible person or actual cause, select the explanation, and attach the strongest two corroborating evidence files.</p><article class="question">'+select('vwho','Responsible person or actual cause',c.people.map((person,i)=>[i,person[0]+' — '+person[1]]),drafts.vwho)+select('vwhy','Explanation',c.v[1].map((s,i)=>[i,s]),drafts.vwhy)+proofFields(c,p,'v')+'<div class="actions">'+action('verdict','Submit final verdict','primary')+'</div><p class="feedback" role="alert">'+esc(feedback.v)+'</p></article>';}
+function notes(c,p){return '<p class="eyebrow">Private investigator notebook</p><h2>Your notes</h2><p class="intro">Write hypotheses, timelines, contradictions or reminders. Notes are stored on this device only.</p><label class="field-label" for="notes">Case notes</label><textarea id="notes" class="notebook" maxlength="12000" placeholder="Write down what you know…">'+esc(p.notes)+'</textarea><p class="intro" id="notes-status">Notes save automatically.</p><h3>Pinned evidence ('+p.pins.length+')</h3><div class="e-grid">'+(p.pins.length?p.pins.map(i=>evidenceCard(c,p,i)).join(''):'<p class="empty">Pin evidence from the evidence board to keep it here.</p>')+'</div>';}
+function render(){updateHeader();if(active===null){renderArchive();return;}const c=C[active],p=pFor(),sections={brief,evidence,interviews,deductions,verdict,notes};let body=sections[tab](c,p);if(p.hints>0&&!p.solved){let hint=esc(c.hint);if(p.hints>=2){const d=c.d.find((_,i)=>!p.deduced.includes(i));const pair=d?d[3]:c.v[3];hint+=' <br>Focus on '+pair.map(i=>esc(evidenceLabel(c,i))).join(' and ')+'.';}body='<div class="callout">◇ Field hint: '+hint+'</div>'+body;}screen.innerHTML=layout(c,p,body);}
+function readChoice(key){const v=drafts[key];return v===undefined||v===''?null:Number(v);}
+function pairFor(key){return [readChoice(key+'a'),readChoice(key+'b')];}
+function validPair(pair){return pair.every(x=>Number.isInteger(x))&&pair[0]!==pair[1];}
+function setFeedback(k,msg){feedback[k]=msg;const q=k==='v'?document.querySelector('.question .feedback'):document.querySelectorAll('.question')[Number(k.slice(1))]?.querySelector('.feedback');if(q)q.textContent=msg;announce(msg);}
+screen.addEventListener('change',e=>{if(e.target.matches('select[data-field]'))drafts[e.target.dataset.field]=e.target.value;});
+screen.addEventListener('input',e=>{if(e.target.id==='notes'&&active!==null){pFor().notes=e.target.value;save();$('notes-status').textContent=storageOK?'Notes saved on this device.':'Notes kept in memory only.';}});
+screen.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action,i=Number(b.dataset.i);if(a==='home'){archive();return;}if(a==='open'){enter(i);return;}if(a==='reset-all'){if(confirm('Erase all case progress, scores and notes on this device?')){progress={};save();archive();}return;}if(active===null)return;const c=C[active],p=pFor();if(a==='tab'){navigate(b.dataset.tab);return;}if(a==='filter'){filter=b.dataset.filter;render();return;}if(a==='inspect'){if(c.e[i]&&!p.seen.includes(i)){p.seen.push(i);save();render();announce('Evidence E'+num(i)+' inspected.');}return;}if(a==='pin'){if(p.seen.includes(i)){p.pins=p.pins.includes(i)?p.pins.filter(x=>x!==i):[...p.pins,i];save();render();}return;}if(a==='interview'){if(c.people[i]&&!p.interviews.includes(i)){p.interviews.push(i);save();render();announce('Statement reviewed.');}return;}if(a==='hint'){if(p.solved||p.hints>=2)return;if(!confirm('Use a hint? This reduces the case score by 8 points.'))return;p.hints++;save();render();announce('Hint unlocked.');return;}if(a==='replay'){if(confirm('Replay this case? Your current score, notes and progress for this file will be reset. Later solved files remain recorded.')){progress[active]=B.fresh();drafts={};feedback={};tab='brief';save();render();}return;}if(a==='deduce'){if(p.deduced.includes(i)||!c.d[i]||p.solved)return;const k='d'+i,choice=readChoice(k+'q'),pair=pairFor(k);if(choice===null||!validPair(pair)){setFeedback(k,'Choose an inference and two different inspected files. No points lost.');return;}if(B.checkDeduction(c,p,i,choice,pair)){p.deduced.push(i);delete feedback[k];save();render();announce('Deduction verified.');}else{p.mistakes++;save();feedback[k]='Not established by this answer and evidence pair. Recheck the records. −5 points.';render();announce(feedback[k]);}return;}if(a==='verdict'){if(p.solved||!B.ready(c,p))return;const who=readChoice('vwho'),reason=readChoice('vwhy'),pair=pairFor('v');if(who===null||reason===null||!validPair(pair)){setFeedback('v','Select a subject, explanation and two different inspected files. No points lost.');return;}if(B.checkVerdict(c,p,who,reason,pair)){p.solved=true;p.score=B.score(c,p);if(active<C.length-1)pFor(active+1);save();render();announce('Case closed. Score '+p.score+' points.');}else{p.mistakes++;save();feedback.v='Verdict not fully supported. Reconsider the subject, explanation and supporting pair. −5 points.';render();announce(feedback.v);}return;}});
+$('home').addEventListener('click',archive);
+let installEvent=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('install').hidden=false;});$('install').addEventListener('click',async()=>{if(!installEvent)return;await installEvent.prompt();installEvent=null;$('install').hidden=true;});window.addEventListener('appinstalled',()=>{$('install').hidden=true;});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}));}
+load();archive();
+})();</script></body></html>
