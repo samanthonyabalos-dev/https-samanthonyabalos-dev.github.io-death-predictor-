@@ -1,4 +1,4 @@
-# CASE//FILE — Investigation Bureau
+# CASEBOOK — Investigation Bureau
 
 A fictional detective game with 12 sequential investigations, 98 evidence records, 25 deductions and 48 subjects. Inspect evidence, interview subjects, pin records, take private notes and submit supported verdicts. Hints and incorrect submissions reduce a case's score. Progress is stored locally, and the service worker supports offline play after initial load.
 
